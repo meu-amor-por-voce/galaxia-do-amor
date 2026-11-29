@@ -2,10 +2,9 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
-// Cena, Câmera e Renderizadores
 const cena = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-camera.position.set(0, 15, 25);
+camera.position.set(0, 15, 30); // Câmera posicionada
 
 const renderizador = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderizador.setSize(window.innerWidth, window.innerHeight);
@@ -25,10 +24,9 @@ controles.dampingFactor = 0.05;
 controles.maxDistance = 60;
 controles.minDistance = 5;
 controles.autoRotate = true;
-controles.autoRotateSpeed = 0.8;
+controles.autoRotateSpeed = 0.5;
 
-// Luzes
-const luzAmbiente = new THREE.AmbientLight(0xffffff, 0.4);
+const luzAmbiente = new THREE.AmbientLight(0xffffff, 0.6);
 cena.add(luzAmbiente);
 const luzPonto = new THREE.PointLight(0xff4d88, 2, 100);
 luzPonto.position.set(0, 10, 0);
@@ -37,7 +35,7 @@ cena.add(luzPonto);
 const grupoGalaxia = new THREE.Group();
 cena.add(grupoGalaxia);
 
-// --- AS FRASES ROMÂNTICAS LONGAS ---
+// --- SUAS FRASES LONGAS ---
 const palavras = [
     "Eu te amo para sempre, meu amor",
     "Você é a minha razão de viver",
@@ -56,51 +54,39 @@ const palavras = [
     "Você é o melhor presente que a vida me deu"
 ];
 
-// --- AS FOTOS (foto1 até foto20) ---
+// --- AS 20 FOTOS ---
 const listaFotos = [];
 for (let i = 1; i <= 20; i++) {
     listaFotos.push(`imagens/foto${i}.jpg`);
 }
 
-// Função para carregar textura
 const carregadorTextura = new THREE.TextureLoader();
 
-// 1. Criar as fotos espalhadas na galáxia
 listaFotos.forEach((caminho) => {
     carregadorTextura.load(caminho, (textura) => {
         const proporcao = textura.image.width / textura.image.height;
-        const altura = 2.5; // Tamanho da foto na galáxia
+        const altura = 3; 
         const largura = altura * proporcao;
 
         const geometriaPlano = new THREE.PlaneGeometry(largura, altura);
         const materialFoto = new THREE.MeshBasicMaterial({ 
-            map: textura, 
-            transparent: true,
-            opacity: 0.9,
-            side: THREE.DoubleSide
+            map: textura, transparent: true, opacity: 0.9, side: THREE.DoubleSide
         });
         
         const fotoMesh = new THREE.Mesh(geometriaPlano, materialFoto);
         
-        // Distribuição em espiral
-        const raio = Math.random() * 15 + 5; 
+        const raio = Math.random() * 15 + 6; 
         const angulo = Math.random() * Math.PI * 4;
-        const yOffset = (Math.random() - 0.5) * 8;
+        const yOffset = (Math.random() - 0.5) * 10;
 
-        fotoMesh.position.set(
-            Math.cos(angulo) * raio,
-            yOffset,
-            Math.sin(angulo) * raio
-        );
-
-        // Faz a foto olhar para o centro
+        fotoMesh.position.set(Math.cos(angulo) * raio, yOffset, Math.sin(angulo) * raio);
         fotoMesh.lookAt(0, yOffset, 0);
         
         grupoGalaxia.add(fotoMesh);
     });
 });
 
-// 2. Criar as frases flutuantes
+// --- TEXTOS FLUTUANTES ---
 function criarTexto(texto) {
     const div = document.createElement('div');
     div.textContent = texto;
@@ -113,9 +99,10 @@ function criarTexto(texto) {
     return new CSS2DObject(div);
 }
 
-const numFrases = 100; // Quantidade de frases espalhadas
+// Diminuímos para 20 frases para elas não ficarem uma em cima da outra
+const numFrases = 20; 
 for (let i = 0; i < numFrases; i++) {
-    const raio = Math.random() * 18 + 2; 
+    const raio = Math.random() * 15 + 8; // Mais espalhadas
     const angulo = Math.random() * Math.PI * 4;
     const yOffset = (Math.random() - 0.5) * 10;
 
@@ -129,7 +116,7 @@ for (let i = 0; i < numFrases; i++) {
     grupoGalaxia.add(textoObj);
 }
 
-// 3. O Coração Central
+// --- O CORAÇÃO CENTRAL ---
 const formatoCoracao = new THREE.Shape();
 formatoCoracao.moveTo(0, 0);
 formatoCoracao.bezierCurveTo(0, 0, -0.5, -1, -2, -2);
@@ -140,12 +127,7 @@ formatoCoracao.bezierCurveTo(4, 1, 4, -3, 2, -2);
 formatoCoracao.bezierCurveTo(0.5, -1, 0, 0, 0, 0);
 
 const geometriaCoracao = new THREE.ShapeGeometry(formatoCoracao);
-const materialCoracao = new THREE.MeshBasicMaterial({ 
-    color: 0xff0044, 
-    transparent: true, 
-    opacity: 0.9,
-    side: THREE.DoubleSide 
-});
+const materialCoracao = new THREE.MeshBasicMaterial({ color: 0xff0044, transparent: true, opacity: 0.9, side: THREE.DoubleSide });
 const coracaoCentral = new THREE.Mesh(geometriaCoracao, materialCoracao);
 
 coracaoCentral.scale.set(1.5, 1.5, 1.5);
@@ -153,13 +135,11 @@ coracaoCentral.rotation.z = Math.PI;
 coracaoCentral.position.set(0, 8, 0);
 cena.add(coracaoCentral);
 
-// Animação
 const relogio = new THREE.Clock();
 function animar() {
     requestAnimationFrame(animar);
     const tempo = relogio.getElapsedTime();
     
-    // Efeito de pulsar
     const escala = 1.5 + Math.sin(tempo * 3) * 0.1;
     coracaoCentral.scale.set(escala, escala, 1);
 
@@ -176,4 +156,11 @@ window.addEventListener('resize', () => {
     camera.updateProjectionMatrix();
     renderizador.setSize(window.innerWidth, window.innerHeight);
     renderizadorTexto.setSize(window.innerWidth, window.innerHeight);
+});
+
+// --- O BOTÃO DE ENTRAR (AQUI ESTAVA O ERRO) ---
+document.getElementById('btn-entrar').addEventListener('click', () => {
+    document.getElementById('tela-inicial').classList.add('escondido');
+    const musica = document.getElementById('musica-fundo');
+    if(musica) { musica.play(); }
 });
