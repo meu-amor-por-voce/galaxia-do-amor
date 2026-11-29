@@ -1,39 +1,41 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nossa Galáxia</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <title>Galáxia do Amor 💖</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <!-- Tela de Entrada -->
-    <div id="tela-inicial">
-        <div class="cartao">
-            <h1>Uma Galáxia de<br>Amor para Você</h1>
-            <p>FELIZ ANIVERSÁRIO, MEU AMOR</p>
-            
-            <!-- AQUI VOCÊ COLOCA A FIGURINHA. Troque "sua-figurinha.png" pelo nome real do arquivo -->
-            <img src="sua-figurinha.png" alt="Desenho" class="figurinha">
-            
-            <button id="btn-entrar">Entrar no Nosso Universo ✨</button>
-        </div>
-    </div>
+  <canvas id="scene"></canvas>
 
-    <!-- Música de Fundo (Troque "sua-musica.mp3" pelo nome do arquivo) -->
-    <audio id="musica-fundo" loop>
-        <source src="sua-musica.mp3" type="audio/mpeg">
-    </audio>
+  <!-- Tela de entrada -->
+  <div id="intro">
+    <h1>Galáxia do Amor</h1>
+    <p>Uma galáxia feita só para você ✨</p>
+    <button id="startBtn">Iniciar Viagem</button>
+  </div>
 
-    <script type="importmap">
-        {
-            "imports": {
-                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
-            }
-        }
-    </script>
-    <script type="module" src="main.js"></script>
+  <!-- Painel de memória -->
+  <div id="memoryPanel" class="hidden">
+    <img id="memoryPhoto" src="" alt="Memória" />
+    <h2 id="memoryTitle"></h2>
+    <p id="memoryText"></p>
+    <button id="closeMemory">Continuar voando ✨</button>
+  </div>
+
+  <!-- Dica -->
+  <div id="hud">
+    <p>🚀 Clique nos planetas e orbes para descobrir nossas memórias</p>
+  </div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="main.js"></script>
 </body>
 </html>
